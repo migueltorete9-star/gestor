@@ -1,1 +1,2 @@
 tzdata
+openai>=3.69.1,<4
