@@ -578,6 +578,66 @@ footer{max-width:1240px;border-color:color-mix(in srgb,var(--bd) 72%,transparent
 @media(max-width:760px){header{position:sticky}.nav-links{scrollbar-width:thin;scrollbar-color:var(--bd) transparent}.nav-links a{padding:8px 10px}.pub{padding:24px 18px}}
 @media(max-width:430px){.home-head h1,.list-head h1{font-size:25px}.home-head p{font-size:13px}.stat{border-radius:13px}.quick-actions .btn{font-size:13px;padding:9px 10px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+/* Interfaz tranquila y clara para el panel privado */
+:root{--bg:#f6f8f6;--card:#fff;--tx:#25332b;--mut:#77857b;--bd:#e5ebe6;--ac:#39775b;--bad:#ba5b52;--soft:#eaf3ed;--aqua:#6eaa88;--surface-glass:#fff;--grid-line:transparent;--glow:rgba(57,119,91,.12)}
+@media(prefers-color-scheme:dark){:root{--bg:#141b17;--card:#1c2720;--tx:#edf4ee;--mut:#a1afa4;--bd:#2c3a30;--ac:#83bd96;--bad:#ec8175;--soft:#26372b;--aqua:#8cc9a0;--surface-glass:#1c2720;--grid-line:transparent;--glow:rgba(131,189,150,.13)}}
+body{background:var(--bg);background-image:none;background-attachment:initial}
+header{background:var(--card);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
+nav .brand-mark{background:var(--ac);border:0;box-shadow:none;border-radius:10px}
+nav .nav-links a{font-size:13px;font-weight:500;transition:background .15s ease,color .15s ease}
+nav .nav-links a:hover{transform:none;background:color-mix(in srgb,var(--ac) 7%,var(--card))}
+nav .nav-links a.on{background:var(--soft);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ac) 12%,transparent);color:var(--ac)}
+.panel-layout header{position:fixed;inset:0 auto 0 0;width:246px;z-index:20;background:var(--card);border-right:1px solid var(--bd);border-bottom:0}
+.panel-layout nav{height:100vh;max-width:none;margin:0;padding:22px 15px 14px;display:flex;flex-direction:column;align-items:stretch;gap:0;overflow-y:auto}
+.panel-layout nav .brand{margin-bottom:19px;font-size:19px}
+.panel-layout .nav-links{display:flex;flex-direction:column;align-items:stretch;gap:4px;width:100%;overflow:visible}
+.panel-layout .nav-links a{width:100%;padding:10px 11px;border-radius:8px}
+.panel-layout .nav-links a:nth-child(2){position:relative;margin-top:30px}
+.panel-layout .nav-links a:nth-child(2)::before{content:"GESTIÓN";position:absolute;top:-23px;left:11px;color:var(--mut);font-size:10px;font-weight:700;letter-spacing:.1em}
+.panel-layout .sp{display:block;min-height:18px}
+.panel-layout nav>span.mut{display:block;padding:10px 4px 5px}
+.panel-layout nav form{margin-top:2px!important}
+.panel-layout nav form button{width:100%;text-align:left}
+.panel-layout main{width:calc(100% - 246px);max-width:1180px;min-height:calc(100vh - 60px);margin:0 0 0 246px;padding:34px clamp(22px,4vw,48px)}
+.panel-layout footer{width:calc(100% - 246px);max-width:1180px;margin:0 0 0 246px;padding:14px clamp(22px,4vw,48px) 20px;justify-content:flex-start}
+.card,.home-card,.stat,.bar{background:var(--card);border-color:var(--bd);box-shadow:0 2px 8px rgba(30,55,39,.035);backdrop-filter:none;-webkit-backdrop-filter:none}
+.card,.home-card{border-radius:13px}
+.stat{border-radius:12px}
+.stat:after{display:none}
+.stat:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(30,55,39,.08)}
+.btn{border-radius:8px;transition:background .15s ease,border-color .15s ease,box-shadow .15s ease}
+.btn:hover{transform:none;box-shadow:0 2px 8px rgba(30,55,39,.08)}
+.btn.p{background:var(--ac);border-color:var(--ac);box-shadow:none}
+.btn.p:hover{background:color-mix(in srgb,var(--ac) 88%,#173b29);box-shadow:none}
+input,select,textarea{background:var(--card);border-radius:8px}
+input:focus,select:focus,textarea:focus{border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 16%,transparent)}
+.table-modern th,.home-table th{background:color-mix(in srgb,var(--soft) 55%,var(--card))}
+.table-modern tbody tr:hover,.home-table tbody tr:hover{background:color-mix(in srgb,var(--ac) 5%,var(--card))}
+.pub{background:var(--card);border-radius:14px;box-shadow:0 2px 12px rgba(30,55,39,.05)}
+.panel-layout :focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+@media(max-width:900px){
+  .panel-layout header{position:sticky;inset:0 0 auto;width:100%;height:auto;border-right:0;border-bottom:1px solid var(--bd)}
+  .panel-layout nav{height:auto;max-width:1240px;margin:auto;padding:10px 14px;flex-direction:row;align-items:center;gap:9px;overflow:visible}
+  .panel-layout nav .brand{margin:0 8px 0 0;white-space:nowrap}
+  .panel-layout .nav-links{order:3;flex-direction:row;align-items:center;width:100%;overflow-x:auto;flex-wrap:nowrap;padding:2px 0}
+  .panel-layout .nav-links a{width:auto;white-space:nowrap}
+  .panel-layout .nav-links a:nth-child(2){margin-top:0}
+  .panel-layout .nav-links a:nth-child(2)::before{display:none}
+  .panel-layout .sp{display:none}
+  .panel-layout nav>span.mut{margin-left:auto;padding:0;max-width:140px}
+  .panel-layout nav form{flex:none}
+  .panel-layout nav form button{width:auto}
+  .panel-layout main{width:100%;max-width:1180px;margin:0 auto;padding:26px 20px;min-height:calc(100vh - 150px)}
+  .panel-layout footer{width:auto;max-width:1180px;margin:0 auto;padding:14px 20px 20px}
+}
+@media(max-width:600px){
+  .panel-layout nav{gap:5px;padding:9px 12px}
+  .panel-layout nav .brand{font-size:16px}
+  .panel-layout nav>span.mut{display:none}
+  .panel-layout nav form button{padding:7px 9px}
+  .panel-layout main{padding:23px 14px}
+  .panel-layout footer{padding:12px 14px 18px;gap:14px;flex-wrap:wrap}
+}
 """
 
 CHAT_HTML = """
@@ -726,9 +786,10 @@ def layout(title, body, sess=None, activo=None, extra_css="", script=RELOJ_JS, c
                f'<form method="post" action="/logout" style="margin:0">'
                f'<input type="hidden" name="csrf" value="{esc(sess["csrf"])}">'
                f'<button>Salir</button></form></nav></header>')
+    body_class = ' class="panel-layout"' if sess else ""
     return (f'<!doctype html><html lang="es"><head><meta charset="utf-8">'
             f'<meta name="viewport" content="width=device-width,initial-scale=1">'
-            f'<title>{esc(title)}</title><style>{CSS}{extra_css}{CHAT_CSS if chat_activo else ""}</style></head><body>{nav}'
+            f'<title>{esc(title)}</title><style>{CSS}{extra_css}{CHAT_CSS if chat_activo else ""}</style></head><body{body_class}>{nav}'
             f'<main>{body}</main>{CHAT_HTML if chat_activo else ""}'
             f'<footer><span>🕒 <b id="hora">{esc(hora_madrid())}</b></span>'
             f'<span>🌡️ Sevilla: <b>{esc(temperatura_sevilla())}</b></span></footer>'
