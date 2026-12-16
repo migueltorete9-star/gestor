@@ -419,16 +419,20 @@ def prompt_parte(f):
 
 
 CSS = """
-:root{--bg:#f6f7f9;--card:#fff;--tx:#1d2330;--mut:#667085;--bd:#e2e5ea;--ac:#2557d6;--bad:#c0392b}
-@media(prefers-color-scheme:dark){:root{--bg:#14171c;--card:#1d2128;--tx:#e8eaee;--mut:#9aa3b2;--bd:#2d333d;--ac:#6b93f5;--bad:#ef6b5b}}
+:root{--bg:#f4f6fb;--card:#fff;--tx:#19233b;--mut:#69758c;--bd:#e3e8f1;--ac:#4969dc;--bad:#c0392b;--soft:#eef2ff}
+@media(prefers-color-scheme:dark){:root{--bg:#111722;--card:#192230;--tx:#edf1fa;--mut:#a0abc0;--bd:#2a3545;--ac:#8299ff;--bad:#ef6b5b;--soft:#242f4a}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
 header{background:var(--card);border-bottom:1px solid var(--bd)}
-nav{max-width:1000px;margin:auto;padding:12px 16px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-nav a,nav button{color:var(--tx);text-decoration:none;padding:6px 12px;border-radius:8px;border:0;background:none;font:inherit;cursor:pointer}
-nav a:hover,nav button:hover{background:var(--bg)}nav a.on{background:var(--ac);color:#fff}
+nav{max-width:1120px;margin:auto;padding:12px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+nav a,nav button{color:var(--tx);text-decoration:none;padding:8px 11px;border-radius:9px;border:0;background:none;font:inherit;cursor:pointer}
+nav a:hover,nav button:hover{background:var(--bg)}nav .nav-links a.on{background:var(--soft);color:var(--ac);font-weight:650}
+nav .brand{display:flex;align-items:center;gap:9px;padding:4px 8px 4px 0;font-weight:750;font-size:17px;letter-spacing:-.03em}
+.brand-mark{display:grid;place-items:center;width:30px;height:30px;background:var(--ac);color:#fff;border-radius:10px;font-size:16px}
+.nav-links{display:flex;align-items:center;gap:2px;flex-wrap:wrap}
+nav form button{border:1px solid var(--bd)}
 nav .sp{flex:1}
-main{max-width:1000px;margin:24px auto;padding:0 16px}
+main{max-width:1120px;margin:32px auto;padding:0 20px;min-height:calc(100vh - 150px)}
 h1{font-size:22px;margin:0 0 16px}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:18px;margin-bottom:16px}
 .bar{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}
@@ -463,6 +467,8 @@ th{color:var(--mut);font-weight:600;font-size:13px}
 .bar form{min-width:220px}
 .bar input{background:var(--bg)}
 @media(max-width:700px){.pages-table{min-width:680px}.table-modern th,.table-modern td{padding:11px 10px}.list-head h1{font-size:23px}}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}nav{padding:10px 14px;gap:8px}.nav-links{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:2px}.nav-links a{white-space:nowrap}main{margin:24px auto;padding:0 14px}.home-head h1{font-size:26px}}
+@media(max-width:430px){.stats{gap:9px}.stat{padding:14px}.stat b{font-size:27px}.home-card{padding:15px}.quick-actions{width:100%}.quick-actions .btn{flex:1;text-align:center}}
 input,select,textarea{width:100%;padding:9px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit}
 label{display:block;font-weight:600;margin:12px 0 4px}
 .ayuda{color:var(--mut);font-size:13px;margin-top:3px}
@@ -470,9 +476,24 @@ label{display:block;font-weight:600;margin:12px 0 4px}
 .btn.p{background:var(--ac);border-color:var(--ac);color:#fff}.btn.d{color:var(--bad)}
 .acc{display:flex;gap:6px;white-space:nowrap}.acc form{margin:0}
 .err{background:#fdecea;color:#8a1c12;border:1px solid #f5c2bd;border-radius:8px;padding:10px 12px;margin-bottom:12px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:16px}
-.stat{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px}
-.stat b{display:block;font-size:30px}.stat span{color:var(--mut)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:24px 0}
+.stat{position:relative;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px 20px;text-decoration:none;color:inherit;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease}
+.stat:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--ac) 45%,var(--bd));box-shadow:0 8px 24px #26385b0c}
+.stat b{display:block;font-size:32px;line-height:1.2;letter-spacing:-.04em}.stat span{display:block;color:var(--mut);margin-top:5px;font-size:13px;font-weight:550}
+.home-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.home-head h1{font-size:30px;letter-spacing:-.04em;margin:0}
+.home-head p{margin:5px 0 0;color:var(--mut)}
+.quick-actions{display:flex;gap:8px;flex-wrap:wrap}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.section-head h2{font-size:17px;letter-spacing:-.02em;margin:0}
+.home-card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:20px}
+.home-table th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;padding:12px 10px}
+.home-table td{padding:14px 10px}
+.home-table tr:last-child td{border-bottom:0}
+.trip-destination{font-weight:650}.trip-client{color:var(--mut);font-size:13px}
+.status-completado{background:color-mix(in srgb,#21845b 13%,var(--card));color:#21845b}
+.status-cancelado{background:color-mix(in srgb,var(--mut) 15%,var(--card));color:var(--mut)}
+.empty-state{padding:30px 12px;text-align:center}.empty-state p{margin:4px 0 14px;color:var(--mut)}
 .mut{color:var(--mut)}
 .login{max-width:380px;margin:60px auto}
 .pub{max-width:720px;margin:40px auto;padding:0 16px}
@@ -489,6 +510,58 @@ footer b{color:var(--tx);font-variant-numeric:tabular-nums}
 .filters label{margin:0;color:var(--mut);font-size:13px}
 .filters input,.filters select{min-width:0}
 @media(max-width:650px){.parte-grid{grid-template-columns:1fr}.parte-grid .wide{grid-column:auto}}
+/* Interfaz orbital: capas suaves, contraste alto y acentos de luz */
+:root{--bg:#f4f7fc;--card:#ffffff;--tx:#17243d;--mut:#667790;--bd:#dfe7f3;--ac:#4268f5;--bad:#d34c62;--soft:#edf2ff;--aqua:#20bfe0;--surface-glass:color-mix(in srgb,var(--card) 88%,transparent);--grid-line:rgba(62,101,171,.045);--glow:rgba(66,104,245,.14)}
+@media(prefers-color-scheme:dark){:root{--bg:#080e1a;--card:#101a2b;--tx:#edf4ff;--mut:#95a8c4;--bd:#20314a;--ac:#718eff;--bad:#ff7086;--soft:#172849;--aqua:#43d9f4;--surface-glass:rgba(13,23,39,.88);--grid-line:rgba(95,150,218,.055);--glow:rgba(67,217,244,.14)}}
+body{background-color:var(--bg);background-image:radial-gradient(ellipse at 12% 0%,var(--glow),transparent 36%),radial-gradient(ellipse at 92% 18%,color-mix(in srgb,var(--aqua) 7%,transparent),transparent 29%),linear-gradient(var(--grid-line) 1px,transparent 1px),linear-gradient(90deg,var(--grid-line) 1px,transparent 1px);background-size:auto,auto,32px 32px,32px 32px;background-attachment:fixed}
+header{position:sticky;top:0;z-index:20;background:var(--surface-glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom-color:color-mix(in srgb,var(--bd) 76%,transparent);box-shadow:0 6px 28px rgba(13,29,55,.045)}
+nav{max-width:1240px;min-height:62px}
+nav .brand{font-size:18px}
+.brand-mark{background:linear-gradient(140deg,var(--ac),var(--aqua));box-shadow:0 0 22px var(--glow);border:1px solid color-mix(in srgb,var(--aqua) 28%,transparent)}
+nav .nav-links a{font-size:13px;transition:background .18s ease,color .18s ease,transform .18s ease}
+nav .nav-links a:hover{transform:translateY(-1px)}
+nav .nav-links a.on{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ac) 20%,transparent),0 0 20px var(--glow)}
+nav>span.mut{font-size:12px;max-width:210px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+main{max-width:1240px}
+h1,h2{color:var(--tx)}
+.home-head h1,.list-head h1{font-size:clamp(26px,3vw,34px);letter-spacing:-.055em}
+.home-head p,.list-sub{font-size:14px}
+.card,.home-card,.stat,.bar{background:var(--surface-glass);border-color:color-mix(in srgb,var(--bd) 88%,transparent);box-shadow:0 12px 40px rgba(11,26,52,.055),inset 0 1px rgba(255,255,255,.32);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.card,.home-card{border-radius:18px}
+.stat{overflow:hidden;border-radius:16px}
+.stat:after{content:"";position:absolute;inset:auto -12px -30px auto;width:90px;height:90px;border-radius:50%;background:radial-gradient(circle,var(--glow),transparent 70%);pointer-events:none}
+.stat b{font-variant-numeric:tabular-nums}
+.stat:hover{transform:translateY(-3px);box-shadow:0 16px 38px rgba(11,26,52,.11),0 0 0 1px color-mix(in srgb,var(--ac) 22%,transparent)}
+.btn{border-radius:10px;font-weight:600;transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease,background .16s ease}
+.btn:hover{transform:translateY(-1px);border-color:color-mix(in srgb,var(--ac) 48%,var(--bd));box-shadow:0 6px 18px var(--glow)}
+.btn.p{background:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 70%,var(--aqua)));border-color:transparent;box-shadow:0 5px 16px var(--glow)}
+.btn.p:hover{box-shadow:0 8px 24px color-mix(in srgb,var(--ac) 27%,transparent)}
+.btn.d{border-color:color-mix(in srgb,var(--bad) 32%,var(--bd));background:color-mix(in srgb,var(--bad) 5%,var(--card))}
+input,select,textarea{border-radius:10px;transition:border-color .16s ease,box-shadow .16s ease,background .16s ease}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--aqua);box-shadow:0 0 0 3px color-mix(in srgb,var(--aqua) 18%,transparent)}
+input::placeholder,textarea::placeholder{color:color-mix(in srgb,var(--mut) 76%,transparent)}
+label{letter-spacing:.01em}
+.bar{border-radius:16px}
+.table-modern th,.home-table th{color:var(--mut);background:color-mix(in srgb,var(--soft) 58%,var(--card))}
+.table-modern tbody tr,.home-table tbody tr{transition:background .16s ease}
+.table-modern tbody tr:hover,.home-table tbody tr:hover{background:color-mix(in srgb,var(--aqua) 6%,var(--card))}
+.status{border:1px solid color-mix(in srgb,var(--ac) 16%,transparent);letter-spacing:.01em}
+.status-completado{background:color-mix(in srgb,#24b47e 13%,var(--card));color:#168b61;border-color:color-mix(in srgb,#24b47e 24%,transparent)}
+@media(prefers-color-scheme:dark){.status-completado{color:#70e1b5}}
+.status-cancelado,.status.no{border-color:color-mix(in srgb,var(--mut) 20%,transparent)}
+.err{background:color-mix(in srgb,var(--bad) 10%,var(--card));color:var(--bad);border-color:color-mix(in srgb,var(--bad) 30%,var(--bd))}
+.login{animation:rise-in .5s ease both}
+.home-head,.list-head{animation:rise-in .42s ease both}
+.stats{animation:rise-in .5s .06s ease both}
+.home-card,.card,.bar{animation:rise-in .48s .1s ease both}
+.pub{background:var(--surface-glass);border:1px solid var(--bd);border-radius:20px;padding:32px;box-shadow:0 18px 50px rgba(11,26,52,.08)}
+.parte-prompt{background:color-mix(in srgb,var(--soft) 42%,var(--bg))}
+footer{max-width:1240px;border-color:color-mix(in srgb,var(--bd) 72%,transparent);font-size:12px}
+.text-nowrap{white-space:nowrap}
+@keyframes rise-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:760px){header{position:sticky}.nav-links{scrollbar-width:thin;scrollbar-color:var(--bd) transparent}.nav-links a{padding:8px 10px}.pub{padding:24px 18px}}
+@media(max-width:430px){.home-head h1,.list-head h1{font-size:25px}.home-head p{font-size:13px}.stat{border-radius:13px}.quick-actions .btn{font-size:13px;padding:9px 10px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 """
 
 RELOJ_JS = ("(function(){var e=document.getElementById('hora');if(!e)return;"
@@ -562,7 +635,9 @@ def layout(title, body, sess=None, activo=None, extra_css="", script=RELOJ_JS):
         links.append(("/accesos", "Accesos", "accesos"))
         items = "".join(
             f'<a href="{h}"{" class=on" if activo == a else ""}>{esc(t)}</a>' for h, t, a in links)
-        nav = (f'<header><nav>{items}<span class="sp"></span>'
+        nav = (f'<header><nav><a class="brand" href="/panel" aria-label="Gestor, inicio">'
+               f'<span class="brand-mark" aria-hidden="true">G</span><span>gestor</span></a>'
+               f'<div class="nav-links">{items}</div><span class="sp"></span>'
                f'<span class="mut">{esc(sess["user"])}</span>'
                f'<form method="post" action="/logout" style="margin:0">'
                f'<input type="hidden" name="csrf" value="{esc(sess["csrf"])}">'
@@ -862,15 +937,23 @@ class Handler(BaseHTTPRequestHandler):
                 "WHERE v.fecha_inicio >= ? AND v.estado != 'Cancelado' ORDER BY v.fecha_inicio LIMIT 5",
                 (date.today().isoformat(),)).fetchall()
         stats = "".join(
-            f'<a class="stat" href="/{k}" style="text-decoration:none;color:inherit"><b>{n[k]}</b><span>{esc(v["label"])}</span></a>'
+            f'<a class="stat" href="/{k}"><b>{n[k]}</b><span>{esc(v["label"])}</span></a>'
             for k, v in ENT.items())
         filas = "".join(
-            f'<tr><td>{esc(fmt_fecha(v["fecha_inicio"]))}</td><td>{esc(v["destino"])}</td>'
-            f'<td>{esc(v["cliente"] or "—")}</td><td>{esc(v["estado"])}</td></tr>' for v in prox)
-        tabla = (f'<div class="tw"><table><tr><th>Salida</th><th>Destino</th><th>Cliente</th><th>Estado</th></tr>{filas}</table></div>'
-                 if prox else '<p class="mut">No hay viajes próximos.</p>')
-        body = (f'<h1>Inicio</h1><div class="stats">{stats}</div>'
-                f'<div class="card"><b>Próximos viajes</b>{tabla}</div>')
+            f'<tr><td class="text-nowrap">{esc(fmt_fecha(v["fecha_inicio"]))}</td>'
+            f'<td><div class="trip-destination">{esc(v["destino"])}</div>'
+            f'<div class="trip-client">{esc(v["cliente"] or "Sin cliente asignado")}</div></td>'
+            f'<td><span class="status{(" status-" + slugify(v["estado"])) if v["estado"] in ("Completado", "Cancelado") else ""}">{esc(v["estado"])}</span></td></tr>'
+            for v in prox)
+        tabla = (f'<div class="tw"><table class="home-table"><thead><tr><th>Salida</th><th>Viaje</th><th>Estado</th></tr></thead><tbody>{filas}</tbody></table></div>'
+                 if prox else '<div class="empty-state"><p>Aún no hay viajes próximos.</p><a class="btn p" href="/viajes/nuevo">Planificar un viaje</a></div>')
+        body = (f'<div class="home-head"><div><h1>Tu espacio de trabajo</h1>'
+                f'<p>Un resumen de tus clientes, viajes y páginas.</p></div>'
+                f'<div class="quick-actions"><a class="btn" href="/clientes/nuevo">＋ Cliente</a>'
+                f'<a class="btn p" href="/viajes/nuevo">＋ Nuevo viaje</a></div></div>'
+                f'<div class="stats">{stats}</div>'
+                f'<section class="home-card"><div class="section-head"><h2>Próximos viajes</h2>'
+                f'<a class="btn" href="/viajes">Ver todos</a></div>{tabla}</section>')
         self.enviar(layout("Inicio", body, sess, "inicio"))
 
     def lista(self, sess, ent, q):
