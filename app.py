@@ -673,6 +673,11 @@ input:focus,select:focus,textarea:focus{border-color:var(--ac);box-shadow:0 0 0 
 @media(max-width:420px){.auth-aside{padding:21px 20px 24px}.auth-copy{margin-top:24px}.auth-features{grid-template-columns:1fr}.auth-main{padding:28px 20px 32px}.auth-shell{border-radius:16px}}
 @media(prefers-reduced-motion:reduce){.auth-form input,.auth-submit{transition:none}}
 
+
+/* Entrada progresiva de las secciones */
+@keyframes gestor-page-in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+main{animation:gestor-page-in .38s ease both}
+@media(prefers-reduced-motion:reduce){main{animation:none}}
 /* Portada principal Gestor */
 .landing-page{max-width:none!important;margin:0!important;padding:0!important;min-height:100svh!important;background:#020b20}
 .landing-stage{position:relative;width:100%;min-height:100svh;overflow:hidden;isolation:isolate;background:#03102b url('/hero_bg.webp') center center/cover no-repeat}
@@ -1108,7 +1113,7 @@ class Handler(BaseHTTPRequestHandler):
                 f'<a class="landing-brand" href="/" aria-label="Gestor, portada"><span class="landing-brand-mark">G</span><span>GESTOR</span></a>'
                 f'<div class="landing-tagline">Soluciones de conectividad · tecnología · servicio</div>'
                 f'<a class="landing-hotspot fiber" style="left:3.1%;top:8%;width:13.5%;height:25%" href="/partes" aria-label="Fibra óptica e internet"><span>Fibra óptica · Partes</span></a>'
-                f'<a class="landing-hotspot adsl" style="left:14.4%;top:31%;width:13.5%;height:26%" href="/viajes" aria-label="Internet ADSL"><span>Internet ADSL · Viajes</span></a>'
+                f'<a class="landing-hotspot adsl" style="left:14.4%;top:31%;width:13.5%;height:26%" href="/paginas" aria-label="Internet ADSL"><span>Internet ADSL · Páginas web</span></a>'
                 f'<a class="landing-hotspot communication" style="left:2%;top:49%;width:13.5%;height:26%" href="/enlaces" aria-label="Comunicación, llamadas, datos y Wi-Fi"><span>Comunicación · Enlaces</span></a>'
                 f'<a class="landing-hotspot network" style="left:64.5%;top:10%;width:12%;height:26%" href="/clientes" aria-label="Infraestructura de red"><span>Infraestructura · Clientes</span></a>'
                 f'<a class="landing-hotspot support" style="left:58%;top:46%;width:11%;height:24%" href="/accesos" aria-label="Soporte técnico"><span>Soporte técnico · Accesos</span></a>'
