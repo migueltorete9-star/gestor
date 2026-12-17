@@ -1098,7 +1098,7 @@ class Handler(BaseHTTPRequestHandler):
                 f'<a class="landing-hotspot support" style="left:58%;top:46%;width:11%;height:24%" href="/accesos" aria-label="Soporte técnico"><span>Soporte técnico · Accesos</span></a>'
                 f'<a class="landing-hotspot maintenance" style="left:69%;top:64%;width:12%;height:25%" href="/partes" aria-label="Mantenimiento y reparación"><span>Mantenimiento · Partes</span></a>'
                 f'</section>')
-        self.enviar(layout("Gestor · Inicio", body, extra_css=LANDING_CSS, chat=True).replace("<main>", '<main class="landing-page">'))
+        self.enviar(layout("Gestor · Inicio", body, chat=True).replace("<main>", '<main class="landing-page">'))
 
     # --- bienvenida con puzle
     def bienvenida(self):
