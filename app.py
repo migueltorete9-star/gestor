@@ -672,6 +672,37 @@ input:focus,select:focus,textarea:focus{border-color:var(--ac);box-shadow:0 0 0 
 @media(max-width:760px){.auth-shell{grid-template-columns:1fr;max-width:520px;min-height:0;margin:0 auto 24px;border-radius:20px}.auth-aside{min-height:0;padding:25px 26px 28px}.auth-copy{margin:30px 0 8px}.auth-copy h1{font-size:32px;margin:15px 0 9px}.auth-copy p{font-size:13px}.auth-features{grid-template-columns:1fr 1fr;gap:9px;margin-top:18px}.auth-feature{font-size:11px}.auth-feature-icon{width:25px;height:25px}.auth-aside-foot{display:none}.auth-main{padding:32px 26px 38px}.auth-main h2{font-size:27px}}
 @media(max-width:420px){.auth-aside{padding:21px 20px 24px}.auth-copy{margin-top:24px}.auth-features{grid-template-columns:1fr}.auth-main{padding:28px 20px 32px}.auth-shell{border-radius:16px}}
 @media(prefers-reduced-motion:reduce){.auth-form input,.auth-submit{transition:none}}
+
+/* Portada principal Gestor */
+.landing-page{max-width:none!important;margin:0!important;padding:0!important;min-height:100svh!important;background:#020b20}
+.landing-stage{position:relative;width:100%;min-height:100svh;overflow:hidden;isolation:isolate;background:#03102b url('/hero_bg.webp') center center/cover no-repeat}
+.landing-stage:before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,rgba(2,9,29,.26),rgba(2,9,29,.08) 48%,rgba(2,9,29,.17)),linear-gradient(180deg,rgba(2,8,25,.15),transparent 30%,transparent 72%,rgba(2,8,25,.28));pointer-events:none}
+.landing-brand{position:absolute;z-index:2;top:24px;left:28px;display:flex;align-items:center;gap:10px;color:#eff8ff;text-decoration:none;font-size:19px;font-weight:800;letter-spacing:-.04em;text-shadow:0 2px 15px #00102f}
+.landing-brand-mark{display:grid;place-items:center;width:37px;height:37px;border:1px solid rgba(120,210,255,.55);border-radius:12px;background:rgba(3,28,69,.55);box-shadow:0 0 24px rgba(0,157,255,.22);backdrop-filter:blur(10px)}
+.landing-tagline{position:absolute;z-index:2;left:50%;top:7%;transform:translateX(-50%);color:rgba(207,231,255,.76);font-size:clamp(10px,1vw,13px);letter-spacing:.25em;text-transform:uppercase;text-align:center;white-space:nowrap;text-shadow:0 2px 16px #00102f}
+.landing-hotspot{position:absolute;z-index:3;display:flex;align-items:center;justify-content:center;border:1px solid transparent;border-radius:20px;background:transparent;color:transparent;text-decoration:none;outline:none;transition:background .28s ease,border-color .28s ease,box-shadow .28s ease,transform .28s ease}
+.landing-hotspot:hover,.landing-hotspot:focus-visible{background:rgba(18,133,255,.10);border-color:rgba(87,204,255,.7);box-shadow:0 0 0 1px rgba(64,171,255,.16),0 0 30px rgba(0,151,255,.24),inset 0 0 24px rgba(20,155,255,.12);transform:scale(1.025)}
+.landing-hotspot:focus-visible{outline:2px solid #9deaff;outline-offset:4px}
+.landing-hotspot span{position:absolute;left:50%;bottom:8px;transform:translate(-50%,8px);padding:7px 12px;border:1px solid rgba(104,203,255,.35);border-radius:999px;background:rgba(2,17,46,.86);color:#eaf8ff;font-size:12px;font-weight:700;white-space:nowrap;opacity:0;box-shadow:0 8px 24px rgba(0,0,0,.25);backdrop-filter:blur(10px);transition:opacity .25s ease,transform .25s ease}
+.landing-hotspot:hover span,.landing-hotspot:focus-visible span{opacity:1;transform:translate(-50%,0)}
+.landing-fade{animation:landing-in .65s ease both}
+@keyframes landing-in{from{opacity:0;filter:brightness(.7)}to{opacity:1;filter:brightness(1)}}
+body:has(.landing-stage){background:#020b20}
+body:has(.landing-stage) footer{position:absolute;bottom:0;left:0;right:0;z-index:4;justify-content:center;border:0;background:linear-gradient(180deg,transparent,rgba(0,7,23,.55));color:rgba(221,240,255,.65);font-size:11px}
+@media(max-width:700px){
+ .landing-stage{min-height:100svh;background-size:auto 100%;background-position:center top}
+ .landing-tagline{top:68px;width:90%;white-space:normal;line-height:1.6;letter-spacing:.16em}
+ .landing-hotspot{border-radius:13px;background:rgba(0,14,40,.22);border-color:rgba(92,185,255,.15)}
+ .landing-hotspot span{left:50%;bottom:50%;transform:translate(-50%,50%);max-width:90%;white-space:normal;text-align:center;font-size:10px;padding:5px 8px;opacity:1}
+ .landing-hotspot:hover span,.landing-hotspot:focus-visible span{transform:translate(-50%,50%)}
+ .landing-hotspot.fiber{left:3%!important;top:16%!important;width:26%!important;height:18%!important}
+ .landing-hotspot.adsl{left:29%!important;top:16%!important;width:26%!important;height:18%!important}
+ .landing-hotspot.communication{left:3%!important;top:36%!important;width:26%!important;height:18%!important}
+ .landing-hotspot.network{left:70%!important;top:16%!important;width:26%!important;height:18%!important}
+ .landing-hotspot.support{left:57%!important;top:39%!important;width:25%!important;height:18%!important}
+ .landing-hotspot.maintenance{left:69%!important;top:61%!important;width:27%!important;height:18%!important}
+}
+@media(prefers-reduced-motion:reduce){.landing-hotspot,.landing-hotspot span{transition:none}.landing-fade{animation:none}}
 """
 
 CHAT_HTML = """
@@ -1056,6 +1087,19 @@ class Handler(BaseHTTPRequestHandler):
     def no_encontrado(self, sess=None):
         self.enviar(layout("No encontrado", "<h1>No encontrado</h1><p><a href='/'>Volver al inicio</a></p>", sess), 404)
 
+    def portada(self):
+        body = (f'<section class="landing-stage landing-fade" aria-label="Servicios de Gestor">'
+                f'<a class="landing-brand" href="/" aria-label="Gestor, portada"><span class="landing-brand-mark">G</span><span>GESTOR</span></a>'
+                f'<div class="landing-tagline">Soluciones de conectividad · tecnología · servicio</div>'
+                f'<a class="landing-hotspot fiber" style="left:3.1%;top:8%;width:13.5%;height:25%" href="/partes" aria-label="Fibra óptica e internet"><span>Fibra óptica · Partes</span></a>'
+                f'<a class="landing-hotspot adsl" style="left:14.4%;top:31%;width:13.5%;height:26%" href="/viajes" aria-label="Internet ADSL"><span>Internet ADSL · Viajes</span></a>'
+                f'<a class="landing-hotspot communication" style="left:2%;top:49%;width:13.5%;height:26%" href="/enlaces" aria-label="Comunicación, llamadas, datos y Wi-Fi"><span>Comunicación · Enlaces</span></a>'
+                f'<a class="landing-hotspot network" style="left:64.5%;top:10%;width:12%;height:26%" href="/clientes" aria-label="Infraestructura de red"><span>Infraestructura · Clientes</span></a>'
+                f'<a class="landing-hotspot support" style="left:58%;top:46%;width:11%;height:24%" href="/accesos" aria-label="Soporte técnico"><span>Soporte técnico · Accesos</span></a>'
+                f'<a class="landing-hotspot maintenance" style="left:69%;top:64%;width:12%;height:25%" href="/partes" aria-label="Mantenimiento y reparación"><span>Mantenimiento · Partes</span></a>'
+                f'</section>')
+        self.enviar(layout("Gestor · Inicio", body, extra_css=LANDING_CSS, chat=True).replace("<main>", '<main class="landing-page">'))
+
     # --- bienvenida con puzle
     def bienvenida(self):
         ip = ip_cliente(self)
@@ -1078,7 +1122,7 @@ class Handler(BaseHTTPRequestHandler):
         q = parse_qs(urlparse(self.path).query)
         try:
             if not partes:
-                return self.bienvenida()
+                return self.portada()
             if partes[:1] == ["p"] and len(partes) == 2:
                 return self.pagina_publica(partes[1])
             with db() as con:
