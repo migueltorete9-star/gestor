@@ -890,12 +890,28 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("X-Frame-Options", "DENY")
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("Content-Security-Policy",
-                         f"default-src 'none'; style-src 'unsafe-inline'; connect-src 'self'; "
+                         f"default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; connect-src 'self'; "
                          f"script-src '{RELOJ_HASH}' '{PUZLE_HASH}' '{COPY_HASH}' '{PART_COPY_HASH}' '{PARTE_BORRADOR_HASH}' '{CHAT_JS_HASH}'; form-action 'self'")
         for k, v in extra:
             self.send_header(k, v)
         self.end_headers()
         self.wfile.write(data)
+
+    def servir_portada(self):
+        """Sirve únicamente la imagen fija de la portada."""
+        ruta = os.path.join(BASE, "hero_bg.webp")
+        try:
+            with open(ruta, "rb") as archivo:
+                data = archivo.read()
+            self.send_response(200)
+            self.send_header("Content-Type", "image/webp")
+            self.send_header("Content-Length", str(len(data)))
+            self.send_header("Cache-Control", "public, max-age=86400")
+            self.send_header("X-Content-Type-Options", "nosniff")
+            self.end_headers()
+            self.wfile.write(data)
+        except OSError:
+            self.send_error(404)
 
     def ir(self, destino, extra=()):
         self.send_response(303)
@@ -1121,6 +1137,8 @@ class Handler(BaseHTTPRequestHandler):
         partes = [p for p in urlparse(self.path).path.split("/") if p]
         q = parse_qs(urlparse(self.path).query)
         try:
+            if partes == ["hero_bg.webp"]:
+                return self.servir_portada()
             if not partes:
                 return self.portada()
             if partes[:1] == ["p"] and len(partes) == 2:
