@@ -638,6 +638,40 @@ input:focus,select:focus,textarea:focus{border-color:var(--ac);box-shadow:0 0 0 
   .panel-layout main{padding:23px 14px}
   .panel-layout footer{padding:12px 14px 18px;gap:14px;flex-wrap:wrap}
 }
+
+/* Acceso renovado: limpio, cálido y adaptable a móvil */
+.auth-shell{max-width:1080px;min-height:min(690px,calc(100vh - 150px));margin:18px auto 34px;display:grid;grid-template-columns:1.04fr .96fr;overflow:hidden;border:1px solid var(--bd);border-radius:26px;background:var(--card);box-shadow:0 24px 70px rgba(27,55,38,.10)}
+.auth-aside{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;min-height:600px;padding:46px clamp(28px,5vw,62px);overflow:hidden;color:#f4fff7;background:linear-gradient(145deg,#173e2d 0%,#245b40 54%,#39775b 100%)}
+.auth-aside:before,.auth-aside:after{content:"";position:absolute;z-index:-1;border:1px solid rgba(255,255,255,.13);border-radius:50%;pointer-events:none}
+.auth-aside:before{width:440px;height:440px;right:-170px;top:80px;box-shadow:0 0 0 35px rgba(255,255,255,.035),0 0 0 75px rgba(255,255,255,.025)}
+.auth-aside:after{width:220px;height:220px;right:35px;bottom:-105px;background:rgba(255,255,255,.045)}
+.auth-brand{display:flex;align-items:center;gap:12px;font-size:21px;font-weight:800;letter-spacing:-.04em}
+.auth-brand-mark{display:grid;place-items:center;width:42px;height:42px;border:1px solid rgba(255,255,255,.25);border-radius:14px;background:rgba(255,255,255,.13);font-size:21px}
+.auth-copy{max-width:430px;margin:58px 0}
+.auth-kicker{display:inline-flex;align-items:center;gap:8px;padding:7px 11px;border:1px solid rgba(255,255,255,.2);border-radius:999px;background:rgba(255,255,255,.09);font-size:11px;font-weight:750;letter-spacing:.11em;text-transform:uppercase;color:#d9f1e2}
+.auth-copy h1{max-width:420px;margin:22px 0 14px;font-size:clamp(34px,4vw,48px);line-height:1.08;letter-spacing:-.055em;color:#fff}
+.auth-copy p{max-width:390px;margin:0;color:rgba(244,255,247,.76);font-size:15px;line-height:1.75}
+.auth-features{display:grid;gap:13px;margin-top:30px}
+.auth-feature{display:flex;align-items:center;gap:12px;color:#effaf2;font-size:13px;font-weight:550}
+.auth-feature-icon{display:grid;place-items:center;width:29px;height:29px;border:1px solid rgba(255,255,255,.18);border-radius:9px;background:rgba(255,255,255,.1);font-size:14px}
+.auth-aside-foot{color:rgba(244,255,247,.58);font-size:11px;letter-spacing:.02em}
+.auth-main{display:flex;align-items:center;justify-content:center;padding:clamp(25px,5vw,66px);background:var(--card)}
+.auth-main-inner{width:100%;max-width:380px}
+.auth-overline{margin:0 0 9px;color:var(--ac);font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+.auth-main h2{margin:0 0 8px;font-size:30px;line-height:1.2;letter-spacing:-.045em;color:var(--tx)}
+.auth-intro{margin:0 0 28px;color:var(--mut);font-size:14px;line-height:1.65}
+.auth-form label{margin:17px 0 7px;color:var(--tx);font-size:12px;font-weight:700}
+.auth-form input{height:48px;padding:0 14px;border:1px solid var(--bd);border-radius:11px;background:var(--bg);font-size:14px;transition:border-color .18s,box-shadow .18s,background .18s}
+.auth-form input:focus{outline:none;border-color:var(--ac);background:var(--card);box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 13%,transparent)}
+.auth-submit{width:100%;min-height:49px;margin-top:17px;border-radius:11px;font-weight:750;box-shadow:0 8px 18px color-mix(in srgb,var(--ac) 19%,transparent)}
+.auth-submit:hover{transform:translateY(-1px)}
+.auth-note{display:flex;align-items:center;justify-content:center;gap:8px;margin:22px 0 0;color:var(--mut);font-size:11px}
+.auth-note:before{content:"";width:7px;height:7px;border-radius:50%;background:#48a879;box-shadow:0 0 0 4px rgba(72,168,121,.12)}
+.auth-form .err{margin:0 0 14px;font-size:13px}
+.auth-shell .mut{line-height:1.65}
+@media(max-width:760px){.auth-shell{grid-template-columns:1fr;max-width:520px;min-height:0;margin:0 auto 24px;border-radius:20px}.auth-aside{min-height:0;padding:25px 26px 28px}.auth-copy{margin:30px 0 8px}.auth-copy h1{font-size:32px;margin:15px 0 9px}.auth-copy p{font-size:13px}.auth-features{grid-template-columns:1fr 1fr;gap:9px;margin-top:18px}.auth-feature{font-size:11px}.auth-feature-icon{width:25px;height:25px}.auth-aside-foot{display:none}.auth-main{padding:32px 26px 38px}.auth-main h2{font-size:27px}}
+@media(max-width:420px){.auth-aside{padding:21px 20px 24px}.auth-copy{margin-top:24px}.auth-features{grid-template-columns:1fr}.auth-main{padding:28px 20px 32px}.auth-shell{border-radius:16px}}
+@media(prefers-reduced-motion:reduce){.auth-form input,.auth-submit{transition:none}}
 """
 
 CHAT_HTML = """
@@ -1148,15 +1182,24 @@ class Handler(BaseHTTPRequestHandler):
     # --- vistas de acceso
     def vista_setup(self, error=""):
         self._csrf_actual = secrets.token_urlsafe(32)
-        body = (f'<div class="card login"><h1>Crear tu usuario</h1>'
-                f'<p class="mut">Primera vez: escribe tu correo y elige una contraseña para tu panel privado.</p>'
+        body = (f'<div class="auth-shell">'
+                f'<section class="auth-aside"><div class="auth-brand"><span class="auth-brand-mark">G</span><span>gestor</span></div>'
+                f'<div class="auth-copy"><span class="auth-kicker">Tu espacio de trabajo</span>'
+                f'<h1>Organiza tu trabajo. Simplifica tu día.</h1>'
+                f'<p>Centraliza clientes, viajes, partes y recursos desde un único lugar.</p>'
+                f'<div class="auth-features"><div class="auth-feature"><span class="auth-feature-icon">✓</span>Información organizada</div>'
+                f'<div class="auth-feature"><span class="auth-feature-icon">⌁</span>Acceso desde cualquier dispositivo</div></div></div>'
+                f'<div class="auth-aside-foot">GESTOR · TU PANEL DE CONTROL</div></section>'
+                f'<section class="auth-main"><div class="auth-main-inner"><p class="auth-overline">Configuración inicial</p>'
+                f'<h2>Crea tu cuenta</h2><p class="auth-intro">Configura el acceso privado a tu espacio de trabajo.</p>'
                 f'{"<div class=err>"+esc(error)+"</div>" if error else ""}'
-                f'<form method="post" action="/setup">'
+                f'<form class="auth-form" method="post" action="/setup">'
                 f'<input type="hidden" name="csrf" value="{esc(self._csrf_actual)}">'
-                f'<label>Correo</label><input type="email" name="usuario" required autofocus maxlength="254">'
-                f'<label>Contraseña (mínimo 8 caracteres)</label><input type="password" name="clave" required minlength="8">'
-                f'<label>Repite la contraseña</label><input type="password" name="clave2" required>'
-                f'<p><button class="btn p">Crear y entrar</button></p></form></div>')
+                f'<label for="usuario">Correo electrónico</label><input id="usuario" type="email" name="usuario" autocomplete="email" required autofocus maxlength="254" placeholder="tu@correo.com">'
+                f'<label for="clave">Contraseña (mínimo 8 caracteres)</label><input id="clave" type="password" name="clave" autocomplete="new-password" required minlength="8" placeholder="Crea una contraseña segura">'
+                f'<label for="clave2">Repite la contraseña</label><input id="clave2" type="password" name="clave2" autocomplete="new-password" required placeholder="Vuelve a escribirla">'
+                f'<button class="btn p auth-submit">Crear cuenta y entrar <span aria-hidden="true">→</span></button></form>'
+                f'<p class="auth-note">Conexión privada y protegida</p></div></section></div>')
         self.enviar_formulario_publico(body, "Crear usuario")
 
     def hacer_setup(self, form):
@@ -1179,13 +1222,25 @@ class Handler(BaseHTTPRequestHandler):
 
     def vista_login(self, error=""):
         self._csrf_actual = secrets.token_urlsafe(32)
-        body = (f'<div class="card login"><h1>Entrar</h1>'
-                f'{"<div class=err>"+esc(error)+"</div>" if error else ""}'
-                f'<form method="post" action="/login">'
+        body = (f'<div class="auth-shell">'
+                f'<section class="auth-aside"><div class="auth-brand"><span class="auth-brand-mark">G</span><span>gestor</span></div>'
+                f'<div class="auth-copy"><span class="auth-kicker">Tu espacio de trabajo</span>'
+                f'<h1>Todo bajo control. Todo en su sitio.</h1>'
+                f'<p>Accede a tu panel para gestionar tu actividad diaria de forma sencilla, clara y organizada.</p>'
+                f'<div class="auth-features"><div class="auth-feature"><span class="auth-feature-icon">✓</span>Clientes y viajes</div>'
+                f'<div class="auth-feature"><span class="auth-feature-icon">▤</span>Partes de trabajo</div>'
+                f'<div class="auth-feature"><span class="auth-feature-icon">↗</span>Páginas y accesos</div>'
+                f'<div class="auth-feature"><span class="auth-feature-icon">✦</span>Herramientas inteligentes</div></div></div>'
+                f'<div class="auth-aside-foot">GESTOR · TU PANEL DE CONTROL</div></section>'
+                f'<section class="auth-main"><div class="auth-main-inner"><p class="auth-overline">Bienvenido de nuevo</p>'
+                f'<h2>Inicia sesión</h2><p class="auth-intro">Introduce tus datos para continuar con tu trabajo.</p>'
+                f'{"<div class=err role=alert>"+esc(error)+"</div>" if error else ""}'
+                f'<form class="auth-form" method="post" action="/login">'
                 f'<input type="hidden" name="csrf" value="{esc(self._csrf_actual)}">'
-                f'<label>Correo o usuario</label><input name="usuario" required autofocus maxlength="254">'
-                f'<label>Contraseña</label><input type="password" name="clave" required>'
-                f'<p><button class="btn p">Entrar</button></p></form></div>')
+                f'<label for="usuario">Correo o usuario</label><input id="usuario" name="usuario" autocomplete="username" required autofocus maxlength="254" placeholder="Escribe tu correo o usuario">'
+                f'<label for="clave">Contraseña</label><input id="clave" type="password" name="clave" autocomplete="current-password" required placeholder="Introduce tu contraseña">'
+                f'<button class="btn p auth-submit">Entrar en mi cuenta <span aria-hidden="true">→</span></button></form>'
+                f'<p class="auth-note">Conexión privada y protegida</p></div></section></div>')
         self.enviar_formulario_publico(body, "Entrar")
 
     def hacer_login(self, form):
