@@ -911,7 +911,7 @@ class Handler(BaseHTTPRequestHandler):
             self.send_response(200)
             self.send_header("Content-Type", "image/webp")
             self.send_header("Content-Length", str(len(data)))
-            self.send_header("Cache-Control", "public, max-age=86400")
+            self.send_header("Cache-Control", "no-store")
             self.send_header("X-Content-Type-Options", "nosniff")
             self.end_headers()
             self.wfile.write(data)
@@ -1099,6 +1099,13 @@ class Handler(BaseHTTPRequestHandler):
         return bool(cookie and cookie.value and enviado and
                     hmac.compare_digest(cookie.value, enviado))
 
+    def csrf_publico_actual(self):
+        c = cookies.SimpleCookie(self.headers.get("Cookie", ""))
+        cookie = c.get("csrf")
+        if cookie and re.fullmatch(r"[A-Za-z0-9_-]{43}", cookie.value):
+            return cookie.value
+        return secrets.token_urlsafe(32)
+
     def enviar_formulario_publico(self, body, titulo, status=200):
         """Entrega un formulario público con un token CSRF temporal."""
         token = self._csrf_actual
@@ -1108,7 +1115,7 @@ class Handler(BaseHTTPRequestHandler):
     def no_encontrado(self, sess=None):
         self.enviar(layout("No encontrado", "<h1>No encontrado</h1><p><a href='/'>Volver al inicio</a></p>", sess), 404)
 
-    def portada(self):
+    def portada(self, sess):
         body = (f'<section class="landing-stage landing-fade" aria-label="Servicios de Gestor">'
                 f'<a class="landing-brand" href="/" aria-label="Gestor, portada"><span class="landing-brand-mark">G</span><span>GESTOR</span></a>'
                 f'<div class="landing-tagline">Soluciones de conectividad · tecnología · servicio</div>'
@@ -1119,7 +1126,7 @@ class Handler(BaseHTTPRequestHandler):
                 f'<a class="landing-hotspot support" style="left:58%;top:46%;width:11%;height:24%" href="/accesos" aria-label="Soporte técnico"><span>Soporte técnico · Accesos</span></a>'
                 f'<a class="landing-hotspot maintenance" style="left:69%;top:64%;width:12%;height:25%" href="/partes" aria-label="Mantenimiento y reparación"><span>Mantenimiento · Partes</span></a>'
                 f'</section>')
-        self.enviar(layout("Gestor · Inicio", body, chat=True).replace("<main>", '<main class="landing-page">'))
+        self.enviar(layout("Gestor · Inicio", body, sess, chat=True).replace("<main>", '<main class="landing-page">'))
 
     # --- bienvenida con puzle
     def bienvenida(self):
@@ -1142,23 +1149,25 @@ class Handler(BaseHTTPRequestHandler):
         partes = [p for p in urlparse(self.path).path.split("/") if p]
         q = parse_qs(urlparse(self.path).query)
         try:
-            if partes == ["hero_bg.webp"]:
-                return self.servir_portada()
-            if not partes:
-                return self.portada()
-            if partes[:1] == ["p"] and len(partes) == 2:
-                return self.pagina_publica(partes[1])
             with db() as con:
                 hay_usuarios = con.execute("SELECT COUNT(*) FROM usuarios").fetchone()[0] > 0
             if not hay_usuarios:
                 if partes == ["setup"]:
                     return self.vista_setup()
                 return self.ir("/setup")
+            if partes == ["setup"]:
+                return self.ir("/login")
             if partes == ["login"]:
                 return self.vista_login()
             sess = self.sesion()
             if not sess:
                 return self.ir("/login")
+            if partes == ["hero_bg.webp"]:
+                return self.servir_portada()
+            if not partes:
+                return self.portada(sess)
+            if partes[:1] == ["p"] and len(partes) == 2:
+                return self.pagina_publica(partes[1], sess)
             if partes == ["panel"]:
                 return self.inicio(sess)
             if partes == ["accesos"]:
@@ -1201,20 +1210,28 @@ class Handler(BaseHTTPRequestHandler):
             return self.enviar("Host no permitido", 403)
         partes = [p for p in urlparse(self.path).path.split("/") if p]
         try:
-            if partes == ["api", "chat"]:
-                return self.chat_api()
-            form = self.leer_form()
-            if partes == ["setup"]:
+            with db() as con:
+                hay_usuarios = con.execute("SELECT COUNT(*) FROM usuarios").fetchone()[0] > 0
+            if not hay_usuarios:
+                if partes != ["setup"]:
+                    return self.ir("/setup")
+                form = self.leer_form()
                 if not self.csrf_publico_valido(form):
                     return self.vista_setup("Formulario caducado o no válido. Vuelve a intentarlo.")
                 return self.hacer_setup(form)
+            if partes == ["setup"]:
+                return self.ir("/login")
             if partes == ["login"]:
+                form = self.leer_form()
                 if not self.csrf_publico_valido(form):
                     return self.vista_login("Formulario caducado o no válido. Vuelve a intentarlo.")
                 return self.hacer_login(form)
             sess = self.sesion()
             if not sess:
                 return self.ir("/login")
+            if partes == ["api", "chat"]:
+                return self.chat_api()
+            form = self.leer_form()
             token = (form.get("csrf") or [""])[0]
             if not hmac.compare_digest(token, sess["csrf"]):
                 return self.enviar(layout("Error", "<h1>Petición no válida</h1>", sess), 403)
@@ -1222,7 +1239,7 @@ class Handler(BaseHTTPRequestHandler):
                 c = cookies.SimpleCookie(self.headers.get("Cookie", ""))
                 registrar_acceso(self, "logout", True, sess["user"])
                 SESSIONS.pop(c["sid"].value, None)
-                return self.ir("/login", [("Set-Cookie", "sid=; Path=/; Max-Age=0")])
+                return self.ir("/login", [("Set-Cookie", f"sid=; Path=/; HttpOnly; SameSite=Strict; Max-Age=0{SEG}")])
             if partes == ["partes", "guardar"]:
                 return self.guardar_parte(sess, form)
             if len(partes) == 3 and partes[0] == "partes" and partes[1].isdigit():
@@ -1248,7 +1265,7 @@ class Handler(BaseHTTPRequestHandler):
 
     # --- vistas de acceso
     def vista_setup(self, error=""):
-        self._csrf_actual = secrets.token_urlsafe(32)
+        self._csrf_actual = self.csrf_publico_actual()
         body = (f'<div class="auth-shell">'
                 f'<section class="auth-aside"><div class="auth-brand"><span class="auth-brand-mark">G</span><span>gestor</span></div>'
                 f'<div class="auth-copy"><span class="auth-kicker">Tu espacio de trabajo</span>'
@@ -1288,7 +1305,7 @@ class Handler(BaseHTTPRequestHandler):
         self.iniciar_sesion(usuario)
 
     def vista_login(self, error=""):
-        self._csrf_actual = secrets.token_urlsafe(32)
+        self._csrf_actual = self.csrf_publico_actual()
         body = (f'<div class="auth-shell">'
                 f'<section class="auth-aside"><div class="auth-brand"><span class="auth-brand-mark">G</span><span>gestor</span></div>'
                 f'<div class="auth-copy"><span class="auth-kicker">Tu espacio de trabajo</span>'
@@ -1710,8 +1727,8 @@ class Handler(BaseHTTPRequestHandler):
             con.execute("UPDATE partes SET redaccion = ? WHERE id = ?", (texto, parte_id))
         self.ir(f"/partes/{parte_id}")
 
-    # --- páginas públicas (solo las marcadas como publicadas)
-    def pagina_publica(self, slug):
+    # --- páginas publicadas (acceso protegido por sesión)
+    def pagina_publica(self, slug, sess):
         with db() as con:
             p = con.execute("SELECT * FROM paginas WHERE slug = ? AND publicada = 'Sí'", (slug,)).fetchone()
         if not p:
@@ -1720,7 +1737,7 @@ class Handler(BaseHTTPRequestHandler):
             f'<p>{esc(b).replace(chr(10), "<br>")}</p>'
             for b in re.split(r"\n\s*\n", (p["contenido"] or "").replace("\r", "")) if b.strip())
         body = f'<div class="pub"><h1>{esc(p["titulo"])}</h1>{parrafos}</div>'
-        self.enviar(layout(p["titulo"], body, chat=True))
+        self.enviar(layout(p["titulo"], body, sess, chat=True))
 
 
 def main():
